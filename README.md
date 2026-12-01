@@ -1,41 +1,47 @@
-# Logistic Regression -- Debugging Practice
+# Who subscribes to a term deposit?
 
-Coding 2 homework, companion to **Lecture 16: Logistic Regression**.
+**Homework 4 · Coding 2**
 
-## The project
+**Deadline:** Tuesday, 8 December 2026
 
-`analysis.ipynb` fits a logistic regression for campaign response and evaluates its probability predictions using `data/campaign_response.csv`. It follows the workflow from the
-lecture:
+How does the probability of subscribing differ between customers with and without a
+housing loan, accounting for age, account balance, and earlier campaign contact?
 
-1. Fit the logistic model and read the odds ratios.
-2. Plot the predicted response probabilities.
-3. Threshold the probabilities and evaluate the classifier.
+## What to submit
 
-## Your task
+Complete the four Markdown answer cells in `analysis.ipynb`. Include the code and
+saved outputs for any checks or comparisons you add.
 
-This project does not yet work the way it should. Clone it, get it running, and read it
-critically: make sure every step actually does what it claims to do and that the
-conclusions it reaches are justified. Fix whatever you find.
+| Question | What your answer must contain | Points |
+| --- | --- | ---: |
+| 1. Check and prepare the sample | Explain the unit of observation and how you handled the original codes and negative balances. Show the prior-contact check and observed subscription rates. | 4 |
+| 2. Compare the coefficients | Report and interpret the housing-loan coefficients from the LPM, logit, and probit, fitted on the same observations. | 6 |
+| 3. Compare marginal effects | Report the differences in percentage points, explain how each column is calculated, and compare the models. | 6 |
+| 4. Review the reference profile | Inspect how the profile is constructed, compare it with an alternative, and use evidence to explain why you would keep or change it. | 4 |
+| **Total** | | **20** |
 
-Work like an analyst reviewing a colleague's notebook -- at each step, ask where this could
-go wrong and whether you believe the numbers.
+## Setup and submission
 
-You may use an LLM to help, but treat its suggestions as drafts: check them against the
-data and against what the lecture says a sound workflow looks like.
+1. Fork this repository on GitHub. Clone the URL from your fork's **Code** menu.
+   If you use CEU AI, clone your fork inside your local Coding 2 course folder.
+2. From the homework folder, run `uv sync` and open `analysis.ipynb` using its
+   `.venv` kernel.
+3. Restart the kernel, run all cells, and save the notebook with its outputs.
+4. From the homework folder, run `git remote -v` and check that `origin` points
+   to your fork. Then commit and push.
 
-## Running it
+   ```bash
+   git add analysis.ipynb
+   git commit -m "Complete homework 4"
+   git push origin main
+   ```
 
-```bash
-uv sync
-uv run jupyter lab        # open analysis.ipynb and run it top to bottom
-```
-
-To execute the whole notebook from the command line:
-
-```bash
-uv run jupyter nbconvert --to notebook --execute analysis.ipynb --stdout
-```
+5. Open your fork on GitHub and verify that the completed notebook is visible.
+   Submit by pushing to your fork by **Tuesday, 8 December 2026**.
 
 ## Data
 
-`data/campaign_response.csv` is a small synthetic teaching dataset; no downloads are needed.
+`data/bank.csv` is the original 4,521-row sample of telephone marketing records from
+a Portuguese bank. Moro, Rita, and Cortez (2014), *Bank Marketing*, UCI Machine
+Learning Repository. [Source and codebook](https://archive.ics.uci.edu/dataset/222/bank+marketing) ·
+[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
